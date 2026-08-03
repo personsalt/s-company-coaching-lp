@@ -2353,6 +2353,10 @@ p {
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.2);
 }
 
+.honeypot-field {
+  display: none !important;
+}
+
 .field-row {
   display: grid;
   gap: 18px;

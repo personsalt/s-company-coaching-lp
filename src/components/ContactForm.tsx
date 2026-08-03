@@ -24,7 +24,13 @@ function validate(form: HTMLFormElement) {
 
 export function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({})
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState(() => {
+    if (typeof window === 'undefined') return ''
+    const submitted = new URLSearchParams(window.location.search).get('submitted')
+    return submitted === '1'
+      ? '送信を受け付けました。内容を確認のうえ、担当者からご連絡します。'
+      : ''
+  })
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -55,6 +61,17 @@ export function ContactForm() {
       noValidate
       onSubmit={handleSubmit}
     >
+      <input type="hidden" name="_subject" value="S.COMPANY LPから無料相談のお申し込み" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value={siteConfig.formSuccessUrl} />
+      <input
+        className="honeypot-field"
+        type="text"
+        name="_honey"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
       <div className="field-row">
         <div className="field">
           <label htmlFor="name">お名前 <span>必須</span></label>
@@ -92,10 +109,10 @@ export function ContactForm() {
           aria-describedby={errors.role ? 'role-error' : undefined}
         >
           <option value="" disabled>選択してください</option>
-          <option value="owner">経営者・役員</option>
-          <option value="business">会社員・ビジネスパーソン</option>
-          <option value="founder">起業準備中</option>
-          <option value="other">その他</option>
+          <option value="経営者・役員">経営者・役員</option>
+          <option value="会社員・ビジネスパーソン">会社員・ビジネスパーソン</option>
+          <option value="起業準備中">起業準備中</option>
+          <option value="その他">その他</option>
         </select>
         {errors.role && <p className="field-error" id="role-error">{errors.role}</p>}
       </div>
@@ -128,7 +145,7 @@ export function ContactForm() {
         無料相談を申し込む
         <ArrowUpRight />
       </button>
-      <p className="form-note">送信後の営業電話や、同意のないメール配信は行いません。</p>
+      <p className="form-note">送信後の営業電話や、同意のないメール配信は行いません。フォーム送信にFormSubmitを利用します。</p>
       {status && <p className="form-status" role="status">{status}</p>}
     </form>
   )

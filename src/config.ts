@@ -7,12 +7,13 @@ type SiteConfig = {
   privacyUrl: string
   contactUrl: string
   formEndpoint: string
+  formSuccessUrl: string
 }
 
 export const siteConfig: SiteConfig = {
   consultationUrl: '#consultation',
   privacyUrl: '#privacy-note',
   contactUrl: '#consultation',
-  // 送信先が未設定の間は空文字のままにし、送信成功を表示しません。
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/scompany@scompany2027.com',
+  formSuccessUrl: 'https://personsalt.github.io/s-company-coaching-lp/?submitted=1#consultation',
 } as const

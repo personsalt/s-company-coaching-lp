@@ -51,7 +51,7 @@ npm run build:static
 
 現在の主要CTAはページ内の `#consultation` へ移動します。外部の予約サービスを使う場合は、`src/config.ts` の `consultationUrl` を実URLへ差し替えてください。
 
-フォームは氏名、メール、属性、相談内容、同意のバリデーションまで実装済みです。バックエンドは未設定のため、現在は送信成功を表示しません。接続先が決まったら `formEndpoint` にPOST先URLを設定してください。CORS、CSRF、スパム対策、送信完了画面は接続先の仕様に合わせて実装が必要です。
+フォームはFormSubmitと接続し、`scompany@scompany2027.com` へ転送します。氏名、メール、属性、相談内容、同意のバリデーション、ハニーポット、FormSubmit標準のCAPTCHAを使用します。初回は受信先に届く確認メール内のリンクを開き、フォームを有効化する必要があります。
 
 ## 実装内容
 
@@ -69,7 +69,7 @@ npm run build:static
 ## 公開前TODO
 
 - [ ] `src/config.ts` の `consultationUrl` を実際の予約URLへ変更する
-- [ ] `src/config.ts` の `formEndpoint` を送信先へ接続し、テスト送信する
+- [ ] FormSubmitから `scompany@scompany2027.com` に届く初回確認メールの有効化リンクを開く
 - [ ] 正式なプライバシーポリシーとお問い合わせ先のURLを設定する
 - [ ] 公開ドメインに配置し、canonical URLが正しく解決されることを確認する
 - [ ] OGP画像を制作する場合は、実在する画像の `og:image` を `index.html` へ追加する
